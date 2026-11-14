@@ -265,3 +265,26 @@ python3 scripts/comparison_results.py \
 ```
 
 The analyzer checks exact original coverage, frozen request/answer/metadata identity, selected and returned model versions, ordered retry identity, source evidence hashes, runtime/settings, and bucket registration. It rejects replacing a valid response, skipping attempt numbers, or changing format metadata. Accuracy after retries and first-attempt delivery/latency are separate. All 13,568 decision slots ultimately have valid responses, but there were 13,887 attempts and 319 failed attempts whose billing is unknown. Known usage totals $0.530232194. Never infer a complete invoice or replace missing failed-attempt charges with zero. The fixed retry pause is outside each request’s measured latency; retry timings are excluded from the report’s first-pass latency column.
+
+## November 13 comparison and list-price estimates
+
+`models/comparison-2026-11-13.json` records seven additional releases, including
+the exact free-route IDs used for Perplexity v1.3. Six dataset/split batches ran
+sequentially with one request in flight, Python 3.9.6 on Darwin, seed 42, and a
+30-second timeout. All 11,872 remote responses were valid; no retries were made.
+The 56 preliminary smoke requests are excluded. The frozen workloads and
+presentation caveats above still apply.
+
+The complete local evidence is under `runs/comparison-2026-11-13/`; the final
+execution registration is `sequential-plan.json`, not the superseded preparation
+plan. Sanitized measurements are in `results/2026-11-13/summary.json`. Observed
+reported usage totals $0.897682086, including zero charges for both free
+Perplexity routes. Preserve those measurements when estimating paid costs.
+
+`scripts/perplexity_price_estimates.py` checks source evidence hashes and complete
+input-token coverage before applying the separately recorded direct API list
+rates. `scripts/all_model_comparison.py` selects the latest complete round for
+each release, never the best observed score. Both are offline calculations that
+refuse to overwrite their output. Reproduction commands and scope are documented
+in `results/2026-11-13/README.md`. Keep estimated prices separate from observed
+usage, and do not treat direct API rates as future OpenRouter pricing.

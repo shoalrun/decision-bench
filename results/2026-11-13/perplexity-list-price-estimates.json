@@ -1,0 +1,234 @@
+{
+  "kind": "hypothetical-list-price-estimate",
+  "pricing_checked_on": "2026-11-13",
+  "price_source": "https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing",
+  "formula": "recorded input_tokens * published USD per million input tokens / 1000000",
+  "assumptions": "Same billable input counts as the OpenRouter responses; direct Perplexity list rates, free output, no request fee, no web grounding. Not an observed charge or a prediction of future OpenRouter pricing. Presentation subgroups overlap their parent groups.",
+  "source_summary_sha256": "c66cabf8f66b4f4b3eb561d395b74d888370373d04bbd681a1e57fa9f610f862",
+  "sources": [
+    {
+      "cohort": "retrieval",
+      "split": "dev",
+      "results_sha256": "604491974bb0ccc90df044841b7e74e76a28282aad70493093d7aa4b631e5e44"
+    },
+    {
+      "cohort": "retrieval",
+      "split": "test",
+      "results_sha256": "f4993d96668cc84f9840c25a06947dd95242f7def7e7aa3b97bdc2bb1e805266"
+    },
+    {
+      "cohort": "expanded",
+      "split": "dev",
+      "results_sha256": "4aedbfba8f9e3aa300007c2b6b5a6f5ae1c256ec6acfab594747adbffe407572"
+    },
+    {
+      "cohort": "expanded",
+      "split": "test",
+      "results_sha256": "e7350dfe1b8306b95d19ca450c1f22ca9d4bc1ba52f2bcb047a3bf28992ac850"
+    },
+    {
+      "cohort": "presentations",
+      "split": "dev",
+      "results_sha256": "e0981a24f3a2a1c41cb6528f63c7007964242a6c3bac6feddb50cd06d5be6232"
+    },
+    {
+      "cohort": "presentations",
+      "split": "test",
+      "results_sha256": "24bf9470fd36fdd8da7cf84be33f63517baec36dd4bed0cf33358a5584be606f"
+    }
+  ],
+  "models": {
+    "perplexity/pplx-decider-v1.3:free": {
+      "usd_per_million_input_tokens": "0.02",
+      "total": {
+        "requests": 1696,
+        "input_tokens": 1835917,
+        "observed_usage_usd": "0",
+        "estimated_list_price_usd": "0.03671834",
+        "estimated_usd_per_1000_requests": "0.02164996462264150943396226415"
+      },
+      "groups": {
+        "retrieval/dev": {
+          "requests": 48,
+          "input_tokens": 80301,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00160602",
+          "estimated_usd_per_1000_requests": "0.03345875"
+        },
+        "retrieval/test": {
+          "requests": 48,
+          "input_tokens": 80848,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00161696",
+          "estimated_usd_per_1000_requests": "0.03368666666666666666666666667"
+        },
+        "expanded/dev": {
+          "requests": 200,
+          "input_tokens": 296801,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00593602",
+          "estimated_usd_per_1000_requests": "0.02968010"
+        },
+        "expanded/test": {
+          "requests": 200,
+          "input_tokens": 297811,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00595622",
+          "estimated_usd_per_1000_requests": "0.02978110"
+        },
+        "presentations/dev": {
+          "requests": 600,
+          "input_tokens": 538563,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.01077126",
+          "estimated_usd_per_1000_requests": "0.01795210"
+        },
+        "presentations/dev/full": {
+          "requests": 200,
+          "input_tokens": 295801,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00591602",
+          "estimated_usd_per_1000_requests": "0.02958010"
+        },
+        "presentations/dev/focused": {
+          "requests": 200,
+          "input_tokens": 121561,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00243122",
+          "estimated_usd_per_1000_requests": "0.01215610"
+        },
+        "presentations/dev/rules": {
+          "requests": 200,
+          "input_tokens": 121201,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00242402",
+          "estimated_usd_per_1000_requests": "0.01212010"
+        },
+        "presentations/test": {
+          "requests": 600,
+          "input_tokens": 541593,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.01083186",
+          "estimated_usd_per_1000_requests": "0.01805310"
+        },
+        "presentations/test/full": {
+          "requests": 200,
+          "input_tokens": 296811,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00593622",
+          "estimated_usd_per_1000_requests": "0.02968110"
+        },
+        "presentations/test/focused": {
+          "requests": 200,
+          "input_tokens": 122571,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00245142",
+          "estimated_usd_per_1000_requests": "0.01225710"
+        },
+        "presentations/test/rules": {
+          "requests": 200,
+          "input_tokens": 122211,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00244422",
+          "estimated_usd_per_1000_requests": "0.01222110"
+        }
+      }
+    },
+    "perplexity/pplx-decider-flash-v1.3:free": {
+      "usd_per_million_input_tokens": "0.01",
+      "total": {
+        "requests": 1696,
+        "input_tokens": 1835917,
+        "observed_usage_usd": "0",
+        "estimated_list_price_usd": "0.01835917",
+        "estimated_usd_per_1000_requests": "0.01082498231132075471698113208"
+      },
+      "groups": {
+        "retrieval/dev": {
+          "requests": 48,
+          "input_tokens": 80301,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00080301",
+          "estimated_usd_per_1000_requests": "0.016729375"
+        },
+        "retrieval/test": {
+          "requests": 48,
+          "input_tokens": 80848,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00080848",
+          "estimated_usd_per_1000_requests": "0.01684333333333333333333333333"
+        },
+        "expanded/dev": {
+          "requests": 200,
+          "input_tokens": 296801,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00296801",
+          "estimated_usd_per_1000_requests": "0.01484005"
+        },
+        "expanded/test": {
+          "requests": 200,
+          "input_tokens": 297811,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00297811",
+          "estimated_usd_per_1000_requests": "0.01489055"
+        },
+        "presentations/dev": {
+          "requests": 600,
+          "input_tokens": 538563,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00538563",
+          "estimated_usd_per_1000_requests": "0.00897605"
+        },
+        "presentations/dev/full": {
+          "requests": 200,
+          "input_tokens": 295801,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00295801",
+          "estimated_usd_per_1000_requests": "0.01479005"
+        },
+        "presentations/dev/focused": {
+          "requests": 200,
+          "input_tokens": 121561,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00121561",
+          "estimated_usd_per_1000_requests": "0.00607805"
+        },
+        "presentations/dev/rules": {
+          "requests": 200,
+          "input_tokens": 121201,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00121201",
+          "estimated_usd_per_1000_requests": "0.00606005"
+        },
+        "presentations/test": {
+          "requests": 600,
+          "input_tokens": 541593,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00541593",
+          "estimated_usd_per_1000_requests": "0.00902655"
+        },
+        "presentations/test/full": {
+          "requests": 200,
+          "input_tokens": 296811,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00296811",
+          "estimated_usd_per_1000_requests": "0.01484055"
+        },
+        "presentations/test/focused": {
+          "requests": 200,
+          "input_tokens": 122571,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00122571",
+          "estimated_usd_per_1000_requests": "0.00612855"
+        },
+        "presentations/test/rules": {
+          "requests": 200,
+          "input_tokens": 122211,
+          "observed_usage_usd": "0",
+          "estimated_list_price_usd": "0.00122211",
+          "estimated_usd_per_1000_requests": "0.00611055"
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ summary: A workbench for comparing decision models against known answers.
 slug: /
 type: explanation
 date: 2026-10-30
-updated: 2026-11-02
+updated: 2026-11-13
 access: { policy: public }
 ---
 
@@ -27,15 +27,15 @@ I wanted a decision-model benchmarking workbench that I could own, experiment wi
 
 The Questions navigation groups cases by the behavior they test. Development cases check the evaluation’s prompts and runner settings; test cases measure performance after those choices are fixed. Neither set trains the models. `noul` means a yes/no probability question; `choice` selects one of four options.
 
-## Latest report: eight models
+## Latest report: seven new models
 
-The [2 November comparison](doc:report.2026-11-02) tests eight pinned decision models on the same code-behavior cases, using a shared Python client. After separately recorded retries of HTTP failures, Perplexity Decider V1.2 and LiquidAI d1-ultra each scored **195/200 with written rules**. Nace.AI Drex Max led the source-only search/reader tests at **191/200**, one ahead of Perplexity Decider V1.2.
+The [13 November comparison](doc:report.2026-11-13) tests seven new decision models on the same frozen code-behavior cases. Gemini Decision 1 led the original search/reader tests at **192/200**. Among the seven new models, Perplexity Decider v1.3 led full-source and written-rule presentation tests, reaching **196/200 with written rules**; Drex Max Finance led focused code at **190/200**. All **11,872 requests** returned valid responses without retries.
 
-Across both reports, Perplexity Decider V1.2 is our strongest overall candidate for this workload when balancing accuracy, known usage cost, and observed delivery. Nace.AI Drex Max has the highest source-only score; Perplexity Decider V1.2 and LiquidAI d1-ultra tie with written rules. This is a task-specific shortlist, not a pooled leaderboard.
+The report also compares **Perplexity Decider and Flash v1.2 with v1.3**. Decider v1.3 matched v1.2's 190/200 source-only score; Flash rose from 153 to 163/200. The v1.3 models used free routes and had no delivery failures in this run. Earlier retry evidence and differences between execution dates remain explicit.
 
-The report separates retry-completed accuracy, first-attempt delivery failures, timing, and known usage cost. It also defines full source, focused code, and written rules and links every question.
+Results remain specific to these previously observed cases. The [2 November report](doc:report.2026-11-02) and [30 October report](doc:report.2026-10-30) retain their original measurements.
 
-Browse both dated evaluations in [Reports](doc:reference.reports).
+Browse all dated evaluations in [Reports](doc:reference.reports).
 
 ## Use the benchmark
 

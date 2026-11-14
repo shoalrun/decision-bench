@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "name": "uniform",
+      "adapter": "uniform"
+    },
+    {
+      "name": "heygen/heygen-decision-1-turbo",
+      "adapter": "systemone",
+      "model": "heygen/heygen-decision-1-turbo-20261112",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    },
+    {
+      "name": "heygen/heygen-decision-1",
+      "adapter": "systemone",
+      "model": "heygen/heygen-decision-1-20261112",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    },
+    {
+      "name": "perplexity/pplx-decider-flash-v1.3:free",
+      "adapter": "systemone",
+      "model": "perplexity/pplx-decider-flash-v1.3:free",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    },
+    {
+      "name": "perplexity/pplx-decider-v1.3:free",
+      "adapter": "systemone",
+      "model": "perplexity/pplx-decider-v1.3:free",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    },
+    {
+      "name": "google/gemini-decision-1",
+      "adapter": "systemone",
+      "model": "google/gemini-decision-1-20261111",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    },
+    {
+      "name": "nace-ai/drex-max-finance",
+      "adapter": "systemone",
+      "model": "nace-ai/drex-max-finance-20261110",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    },
+    {
+      "name": "morph/reflex",
+      "adapter": "systemone",
+      "model": "morph/reflex-20261103",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "key_env": "OPENROUTER_API_KEY",
+      "auth_scheme": "Bearer"
+    }
+  ]
+}
