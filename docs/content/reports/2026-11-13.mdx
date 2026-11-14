@@ -1,7 +1,7 @@
 ---
 id: report.2026-11-13
 title: Seven new decision models on executable rules
-summary: Compare seven new models and Perplexity v1.2 versus v1.3 on frozen code-behavior tasks.
+summary: Compare seven new models and Perplexity v1.2 versus v1.3 on questions about code behavior.
 slug: /reports/2026-11-13
 type: explanation
 date: 2026-11-13
@@ -11,25 +11,25 @@ access: { policy: public }
 
 **13 November 2026**
 
-Gemini Decision 1 had the highest original search/reader test score at **192/200**. Among the seven new models, Perplexity Decider v1.3 led the full-source and written-rule presentation tests, reaching **196/200 with written rules**. Drex Max Finance led focused code at **190/200**, one answer ahead of Decider v1.3. All **11,872 requests returned valid responses**, with no retries. Reported usage totaled **$0.897682086**. These are descriptive results on previously observed cases, not a fresh blind model ranking.
+**Gemini Decision 1 led the original search/reader test at 192/200. Perplexity Decider v1.3 led written rules at 196/200.** Drex Max Finance led focused code among the seven new models at 190/200. All **11,872 requests** returned valid responses without retries; reported usage totaled **$0.897682086**.
 
-## What we measured
+The questions had been used in earlier evaluations. The scores show performance on these particular code questions; they do not establish which model is best overall.
 
-Models predicted whether frozen source functions accept concrete configurations or what they return. Executing the pinned functions supplies the correct answers. This measures exact source-code behavior; models did not browse a documentation site, search the repository, or use tools.
+## Setup
 
-Seven models answered **496 unique cases**: 96 retrieval-configuration cases and 400 search/reader cases, each divided equally into development and test splits. Development checks the setup; test measures results after settings are fixed. Both splits have been inspected in earlier evaluations. Neither split trains the models.
+Seven models answered questions about Shoalrun search and reader settings: would the code accept a configuration, and what would it return? We checked answers by running a saved version of the code. Each model received the code or written rules, the question, and the answer choices. Models could not browse or use tools.
 
-The 400 search/reader cases were also presented in three reference formats, adding 1,200 requests per model. These repeat the same underlying cases and are not independent new questions. Each model received 1,696 remote requests across all workloads and splits.
+Each model answered **496 distinct questions**: 96 about retrieval settings and 400 about search and reader behavior. Half were used to check the evaluation setup; the other half supply the test scores below. Both halves had been examined in earlier evaluations. Models also answered the 400 search/reader questions with three different references, bringing the total to **1,696 requests per model**. Those repeats do not add new questions.
 
-All six batches ran sequentially, with one request in flight, the unchanged Python 3.9.6 HTTP client on Darwin, Node v22.23.3 for source replay, seed 42, and a 30-second timeout. Requests were interleaved across models in reproducible order. A uniform offline baseline made no API calls. The 56 preliminary smoke requests are excluded from every count and cost in this report.
+All models received the same questions and references under the same request settings, through OpenRouter. The results exclude 56 preliminary requests used to check the setup.
 
-A `noul` question returns a yes/no probability, with “yes” selected at 0.5 or above. A `choice` question selects one of four options. The retrieval test split contains 24 of each; the search/reader test split contains 120 yes/no and 80 four-option questions. See the [retrieval development catalog](doc:reference.questions-dev), [retrieval test catalog](doc:reference.questions-test), and [full search/reader catalog](doc:reference.expanded-cases) for exact inputs, choices, and answers. The [shared methodology](doc:guide.methodology) defines scoring, leakage checks, and executable verification.
+Questions ask for either a yes/no answer or one of four choices. A yes probability of 50% or higher counts as “yes.” The retrieval test has 24 of each; search/reader has 120 yes/no and 80 four-choice questions. Full questions and answers: [retrieval development](doc:reference.questions-dev), [retrieval test](doc:reference.questions-test), and [search/reader catalog](doc:reference.expanded-cases). The [methodology](doc:guide.methodology) explains scoring and how expected answers are kept out of model requests.
 
-## Source-only test results
+## Seven new models: original code tests
 
-“Source-only” supplies the full frozen source module. Timing and cost below use the 200 search/reader test requests, including client and network overhead. Costs are provider-reported usage, not a reconciled invoice. The free routes reported zero usage cost in this run; future availability and pricing can change.
+For these tests, models received the complete source file. Response time and cost below cover the 200 search/reader test questions. Time includes network delays; cost comes from the provider’s usage records rather than a final invoice.
 
-| Model | Retrieval correct | Search/reader correct | Median latency | Reported usage / 1,000 requests |
+| Model | Retrieval correct | Search/reader correct | Median response time | Reported cost / 1,000 requests |
 |---|---:|---:|---:|---:|
 | Gemini Decision 1 | 48/48 | 192/200 | 493 ms | $0.15920 |
 | Decider v1.3 | 47/48 | 190/200 | 409 ms | $0.00000 |
@@ -39,187 +39,66 @@ A `noul` question returns a yes/no probability, with “yes” selected at 0.5 o
 | Morph Reflex | 47/48 | 178/200 | 411 ms | $0.03680 |
 | Decider Flash v1.3 | 44/48 | 163/200 | 218 ms | $0.00000 |
 
-Gemini’s two-answer lead over Decider v1.3 is small and does not establish a general accuracy advantage. Decider Flash v1.3 had a lower measured median than Decider v1.3, alongside 27 fewer correct answers on these 200 cases.
+Gemini led Decider by just two answers. Flash responded fastest, but answered 27 fewer questions correctly than Decider.
 
-### Which tasks distinguished the models?
+Each search/reader task has 40 test questions. All seven models correctly split queries into search units on every question. Checking reader filters produced 36/40 for six models and 32/40 for Flash. Scores ranged from 29–37/40 for matching phrases, 28–40/40 for checking synonym settings, and 31–40/40 for applying reader defaults. Errors included plural matching at the end of a phrase and empty lists overriding defaults.
 
-Each task below has 40 test cases. Synonym validation checks configured equivalent terms; phrase matching checks boundary and plural rules; reader selection validates filter names and values; query decomposition returns search units; reader defaults combines defaults with explicit filters.
+## Reference formats and all 18 releases
 
-| Model | Synonyms | Phrases | Selection | Query | Defaults |
-|---|---:|---:|---:|---:|---:|
-| Gemini Decision 1 | 39/40 | 37/40 | 36/40 | 40/40 | 40/40 |
-| Decider v1.3 | 40/40 | 34/40 | 36/40 | 40/40 | 40/40 |
-| HeyGen Decision 1 | 36/40 | 36/40 | 36/40 | 40/40 | 35/40 |
-| HeyGen Decision 1 Turbo | 36/40 | 36/40 | 36/40 | 40/40 | 35/40 |
-| Drex Max Finance | 40/40 | 30/40 | 36/40 | 40/40 | 34/40 |
-| Morph Reflex | 36/40 | 29/40 | 36/40 | 40/40 | 37/40 |
-| Decider Flash v1.3 | 28/40 | 32/40 | 32/40 | 40/40 | 31/40 |
+We then repeated the same search/reader questions with three kinds of reference:
 
-All seven solved every query-decomposition case; that task did not separate them. Six models scored 36/40 on reader selection; Flash v1.3 scored 32/40. Known-answer checks include unusual source-level behavior, so plausible product expectations can differ from the executable answer. Representative errors also involved final-word plural matching and empty lists overriding reader defaults.
+- **Full:** the complete TypeScript source file.
+- **Focused:** only the relevant function and supporting code, with type annotations removed. Running this code gave the same answers on all 400 questions.
+- **Rules:** a reviewed plain-English explanation of the behavior. These explanations were checked by review, not automatically proved equivalent to the code.
 
-## Full source, focused code, and written rules
+Every score below is correct answers out of **200 test questions**. “Original” refers to the code tests above. “Full” uses the same source file with different instructions, so its score can differ. Compare Full, Focused, and Rules to assess the effect of the reference format.
 
-Within this presentation study, only the reference body changes for a case. Full source includes the complete frozen TypeScript module. Focused code keeps the function and helpers and removes type annotations; its executable outcomes matched full source on all 400 cases. Written rules are reviewed plain-English contracts. Correct answers still come from executing source; prose equivalence is not proved by execution.
+The table includes releases tested on [30 October](doc:report.2026-10-30) and [2 November](doc:report.2026-11-02). Each release uses its latest complete evaluation, sorted by Rules score, then Original score. Time and cost cover successful first responses to the original search/reader test. An asterisk marks **estimated paid cost**; other costs were reported by the provider.
 
-Each column below contains the same 200 test cases. The original source-only workload uses different instructions and passage identifiers from this study’s full-source condition, so those two columns are not identical-prompt repeats. Compare reference formats within this table.
+| Model and date | Original | Full | Focused | Rules | Median time | Cost /1,000 |
+|---|---:|---:|---:|---:|---:|---:|
+| Perplexity Decider v1.3 (13 Nov) | 190 | 190 | 189 | 196 | 409 ms | $0.02978* |
+| Perplexity Decider v1.2 (2 Nov) | 190 | 191 | 184 | 195 | 340 ms | $0.03004 |
+| Liquid d1-ultra (2 Nov) | 185 | 185 | 184 | 195 | 369 ms | $0.06552 |
+| Nace.AI Drex Max (2 Nov) | 191 | 191 | 178 | 194 | 564 ms | $0.09030 |
+| Morph Reflex (13 Nov) | 178 | 178 | 178 | 194 | 411 ms | $0.03680 |
+| HeyGen Decision 1 Turbo (13 Nov) | 183 | 183 | 181 | 193 | 327 ms | $0.18339 |
+| Nace.AI Drex Max Finance (13 Nov) | 180 | 178 | 190 | 193 | 615 ms | $0.09012 |
+| Baseten Mammoth 1 (2 Nov) | 187 | 185 | 188 | 192 | 462 ms | $0.15183 |
+| HeyGen Decision 1 (13 Nov) | 183 | 184 | 179 | 192 | 355 ms | $0.26675 |
+| Inception Mercury Decide (2 Nov) | 174 | 177 | 179 | 189 | 471 ms | $0.02908 |
+| Google Gemini Decision 1 (13 Nov) | 192 | 187 | 184 | 186 | 493 ms | $0.15920 |
+| Liquid d1.1 (2 Nov) | 180 | 178 | 183 | 181 | 281 ms | $0.03120 |
+| TypeSafe Jev 1.14 (30 Oct) | 168 | 164 | 160 | 180 | 225 ms | $0.07618 |
+| Baseten Elephant 1 (30 Oct) | 152 | 154 | 155 | 180 | 271 ms | $0.05314 |
+| Perplexity Flash v1.3 (13 Nov) | 163 | 156 | 149 | 163 | 218 ms | $0.01489* |
+| Respan Span-02 (2 Nov) | 168 | 167 | 163 | 162 | 1185 ms | $0.01623 |
+| Perplexity Flash v1.2 (2 Nov) | 153 | 147 | 135 | 160 | 241 ms | $0.01502 |
+| Baseten Joey 1 (30 Oct) | 90 | 93 | 90 | 97 | 252 ms | $0.01518 |
 
-| Model | Full source | Focused code | Written rules |
-|---|---:|---:|---:|
-| Gemini Decision 1 | 187/200 | 184/200 | 186/200 |
-| Decider v1.3 | 190/200 | 189/200 | 196/200 |
-| HeyGen Decision 1 | 184/200 | 179/200 | 192/200 |
-| HeyGen Decision 1 Turbo | 183/200 | 181/200 | 193/200 |
-| Drex Max Finance | 178/200 | 190/200 | 193/200 |
-| Morph Reflex | 178/200 | 178/200 | 194/200 |
-| Decider Flash v1.3 | 156/200 | 149/200 | 163/200 |
+Written rules improved six of the seven new models compared with Full; Gemini fell by one answer. Morph gained the most: 17 answers changed from wrong to correct, and one changed from correct to wrong. Decider gained six without losing any. The references differ in length, language, and detail, so the results cannot tell us which difference helped.
 
-Written rules increased correct test answers for six of seven models. Gemini moved from 187 to 186. The paired counts below track the same case changing from wrong to correct or correct to wrong; errors would count as wrong, but none occurred.
+November 2 scores include retries after failed requests; October 30 and November 13 scores use first responses. Successful responses were never retried. Charges for failed requests are unknown and excluded. Because evaluations ran on different dates, timing differences may reflect service conditions. Small score gaps need new questions and repeated measurements.
 
-| Model | Wrong → correct with rules | Correct → wrong with rules | Net change |
-|---|---:|---:|---:|
-| Gemini Decision 1 | 11 | 12 | -1 |
-| Decider v1.3 | 6 | 0 | +6 |
-| HeyGen Decision 1 | 11 | 3 | +8 |
-| HeyGen Decision 1 Turbo | 11 | 1 | +10 |
-| Drex Max Finance | 15 | 0 | +15 |
-| Morph Reflex | 17 | 1 | +16 |
-| Decider Flash v1.3 | 29 | 22 | +7 |
+## Perplexity v1.2 versus v1.3
 
-Reference length, explicit edge-case descriptions, and code syntax vary together. These results do not isolate natural language or context length as the cause.
+The two versions received the same questions under matching evaluation settings. On the original search/reader tests, Decider stayed at **190/200**, while Flash rose from **153 to 163/200**. With Full, Focused, and Rules, Decider changed by −1, +5, and +1 answers; Flash improved by +9, +14, and +3.
 
-## How do the Perplexity models compare?
+Flash v1.2 had 230 failed requests and needed 231 extra attempts to complete its 1,696 questions. Decider v1.2 and both v1.3 models needed no retries. We cannot tell whether Flash’s improved reliability came from the new version or different service conditions. None of these failures affected the 200 questions used for their response-time comparison.
 
-The [2 November evaluation](doc:report.2026-11-02) tested Decider v1.2 and Flash v1.2 on the same frozen workloads. Fixture hashes, request-set hashes, code hashes, runtime, seed, and timeout match across the two rounds. Execution dates and provider load differ. The table retains each round separately rather than averaging releases.
+### Estimated paid cost
 
-The v1.2 accuracy figures include the original recorded HTTP retries. Decider v1.2 needed none; Flash v1.2 had 230 first-attempt failures and 231 additional attempts before all responses were available. Neither v1.3 model needed retries.
+Both v1.3 models were accessed through free OpenRouter routes and reported **$0** in charges. The estimates above use Perplexity’s direct API prices recorded on 13 November: **$0.02/million input tokens for Decider**, **$0.01/million for Flash**, with free output and no request fee. These are not predictions of future OpenRouter prices. Rate source: [Perplexity’s pricing page](https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing).
 
-The v1.2 releases ran on 2 November; v1.3 ran on 13 November. Retrieval counts are out of 48; search/reader counts are out of 200.
+Using each model’s recorded input-token total, the complete evaluations would cost about **3.67 cents for Decider** and **1.84 cents for Flash** at those rates. This assumes the direct API would bill the same token counts with no extra charges.
 
-| Model | Retrieval | Search/reader |
-|---|---:|---:|
-| Decider v1.2 | 47 | 190 |
-| Decider Flash v1.2 | 43 | 153 |
-| Decider v1.3 | 47 | 190 |
-| Decider Flash v1.3 | 44 | 163 |
+With written rules, estimated cost per 1,000 similar requests is **$0.01222 for Decider** versus **$0.00611 for Flash**, with scores of 196/200 versus 163/200. Decider’s extra accuracy cost little on these questions; Flash responded faster. New questions representative of actual use should test whether that tradeoff holds.
 
-Each presentation score below is out of 200 matched test cases.
+## Releases and evidence
 
-| Model | Full source | Focused code | Written rules |
-|---|---:|---:|---:|
-| Decider v1.2 | 191 | 184 | 195 |
-| Decider Flash v1.2 | 147 | 135 | 160 |
-| Decider v1.3 | 190 | 189 | 196 |
-| Decider Flash v1.3 | 156 | 149 | 163 |
+All seven models were tested through OpenRouter. We checked the model version returned with every response and received usage records for every request.
 
-**Decider v1.3 versus v1.2:** original source-only accuracy was unchanged at 190/200; presentation scores changed by −1 with full source, +5 with focused code, and +1 with written rules. This is a modest, format-dependent difference.
-
-**Flash v1.3 versus Flash v1.2:** original source-only accuracy rose from 153 to 163/200. Presentation scores rose by +9 with full source, +14 with focused code, and +3 with written rules. Flash v1.3 also completed this run without the earlier round’s delivery failures; the dates differ, so that does not prove the model version caused the delivery change.
-
-**Decider versus Flash in v1.3:** Decider answered 27 more original search/reader cases correctly and 33 more written-rule cases correctly. Flash’s source-only median was 218 ms versus 409 ms for Decider. That is an observed accuracy/latency tradeoff on this workload, not a universal speed or quality guarantee.
-
-The following medians and usage rates use source-only search/reader test requests. Failure counts cover all 1,696 first attempts per model; retries are additional requests.
-
-| Model | Median | Usage /1,000 | Failures | Retries |
-|---|---:|---:|---:|---:|
-| Decider v1.2 | 340 ms | $0.03004 | 0 | 0 |
-| Decider Flash v1.2 | 241 ms | $0.01502 | 230 | 231 |
-| Decider v1.3 | 409 ms | $0.00000 | 0 | 0 |
-| Decider Flash v1.3 | 218 ms | $0.00000 | 0 | 0 |
-
-All search/reader timings in this table use valid first attempts, with no failures in that workload for these four releases. The v1.2 prices reflect the paid routes used then; the v1.3 prices reflect the free routes actually used on 13 November. The earlier Flash run’s failed-attempt charges remain unknown. Neither the zero usage figures nor one run’s delivery record guarantee future service behavior.
-
-### Estimated paid cost for Perplexity v1.3
-
-The observed v1.3 charges above remain **$0**. Separately, [Perplexity’s published direct API rates](https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing), checked on 13 November 2026, are **$0.02 per million input tokens for Decider v1.3** and **$0.01 for Flash v1.3**, with free output tokens and no per-request fee. These list rates do not establish OpenRouter’s pricing after its free offering ends.
-
-Both models reported **1,835,917 input tokens** across their 1,696 requests, with token counts present on every response. We estimate paid token cost as `recorded input tokens × list rate ÷ 1,000,000`. The calculation assumes the same billable token counts through the direct API and no web grounding or additional charges. These are hypothetical list-price estimates, not observed charges.
-
-The source-only and written-rule columns each scale their 200 test requests to 1,000 requests at the same input mix. The last column covers all workloads and both splits.
-
-| Model | Source /1,000 | Rules /1,000 | All 1,696 |
-|---|---:|---:|---:|
-| Decider v1.3 | $0.02978 | $0.01222 | $0.03671834 |
-| Decider Flash v1.3 | $0.01489 | $0.00611 | $0.01835917 |
-
-The complete runs would therefore cost about **3.67 cents for Decider** and **1.84 cents for Flash** at those rates. Flash halves the input cost, but the absolute saving is small for this workload. With written rules, Decider answered 196/200 correctly versus Flash’s 163/200, for an estimated extra **$0.00611 per 1,000 requests** at that input mix. This supports testing Decider when accuracy matters more than that saving; Flash retains its lower measured latency.
-
-Token totals, source evidence hashes, rate assumptions, and per-workload estimates are recorded separately in `results/2026-11-13/perplexity-list-price-estimates.json`. The offline calculation is reproducible with `scripts/perplexity_price_estimates.py`; it makes no model calls.
-
-## All 18 tested releases
-
-The following comparison includes every release evaluated across the [30 October](doc:report.2026-10-30), [2 November](doc:report.2026-11-02), and current reports. Repeated releases use their **most recent complete round**, not their best score. Liquid d1.1 and Mammoth therefore use November 2. Archived Liquid curl measurements and preliminary smoke calls remain excluded. The date in each model label identifies its round.
-
-Every accuracy cell is correct answers out of **200 test cases**. Rows are sorted by written-rule accuracy, then original source-only accuracy. This is a view of one measured condition, not a combined model ranking. “Source” is the original source-only workload; “Full,” “Focused,” and “Rules” are the matched presentation study.
-
-| Model and round | Source | Full | Focused | Rules |
-|---|---:|---:|---:|---:|
-| Perplexity Decider v1.3 (13 Nov) | 190 | 190 | 189 | 196 |
-| Perplexity Decider v1.2 (2 Nov) | 190 | 191 | 184 | 195 |
-| Liquid d1-ultra (2 Nov) | 185 | 185 | 184 | 195 |
-| Nace.AI Drex Max (2 Nov) | 191 | 191 | 178 | 194 |
-| Morph Reflex (13 Nov) | 178 | 178 | 178 | 194 |
-| HeyGen Decision 1 Turbo (13 Nov) | 183 | 183 | 181 | 193 |
-| Nace.AI Drex Max Finance (13 Nov) | 180 | 178 | 190 | 193 |
-| Baseten Mammoth 1 (2 Nov) | 187 | 185 | 188 | 192 |
-| HeyGen Decision 1 (13 Nov) | 183 | 184 | 179 | 192 |
-| Inception Mercury Decide (2 Nov) | 174 | 177 | 179 | 189 |
-| Google Gemini Decision 1 (13 Nov) | 192 | 187 | 184 | 186 |
-| Liquid d1.1 (2 Nov) | 180 | 178 | 183 | 181 |
-| TypeSafe Jev 1.14 (30 Oct) | 168 | 164 | 160 | 180 |
-| Baseten Elephant 1 (30 Oct) | 152 | 154 | 155 | 180 |
-| Perplexity Flash v1.3 (13 Nov) | 163 | 156 | 149 | 163 |
-| Respan Span-02 (2 Nov) | 168 | 167 | 163 | 162 |
-| Perplexity Flash v1.2 (2 Nov) | 153 | 147 | 135 | 160 |
-| Baseten Joey 1 (30 Oct) | 90 | 93 | 90 | 97 |
-
-The November 2 accuracy figures include the recorded recovery of HTTP failures. October 30 and November 13 figures use first attempts. Retrying an unavailable response preserves its delivery failure; no valid answer was replaced. Dates, provider load, and valid timing subsets differ, so the cross-round table is descriptive rather than a controlled repeatability study.
-
-### Latency and cost across releases
-
-Medians below use valid first-attempt **source-only search/reader test requests**. Usage is scaled to 1,000 requests at each model’s recorded input mix. **Estimate** marks the two Perplexity v1.3 calculations above; **reported** means actual provider-reported usage. Earlier failed-attempt charges remain unknown and are excluded from reported usage, so those figures are not complete billing totals.
-
-| Model | Median | Usage /1,000 | Cost basis |
-|---|---:|---:|---|
-| Perplexity Decider v1.3 | 409 ms | $0.02978 | Estimate |
-| Perplexity Decider v1.2 | 340 ms | $0.03004 | Reported |
-| Liquid d1-ultra | 369 ms | $0.06552 | Reported |
-| Nace.AI Drex Max | 564 ms | $0.09030 | Reported |
-| Morph Reflex | 411 ms | $0.03680 | Reported |
-| HeyGen Decision 1 Turbo | 327 ms | $0.18339 | Reported |
-| Nace.AI Drex Max Finance | 615 ms | $0.09012 | Reported |
-| Baseten Mammoth 1 | 462 ms | $0.15183 | Reported |
-| HeyGen Decision 1 | 355 ms | $0.26675 | Reported |
-| Inception Mercury Decide | 471 ms | $0.02908 | Reported |
-| Google Gemini Decision 1 | 493 ms | $0.15920 | Reported |
-| Liquid d1.1 | 281 ms | $0.03120 | Reported |
-| TypeSafe Jev 1.14 | 225 ms | $0.07618 | Reported |
-| Baseten Elephant 1 | 271 ms | $0.05314 | Reported |
-| Perplexity Flash v1.3 | 218 ms | $0.01489 | Estimate |
-| Respan Span-02 | 1185 ms | $0.01623 | Reported |
-| Perplexity Flash v1.2 | 241 ms | $0.01502 | Reported |
-| Baseten Joey 1 | 252 ms | $0.01518 | Reported |
-
-Decider v1.3 remains a strong starting point across reference formats at its estimated paid cost. Gemini’s 192/200 is the highest original source-only score, while Liquid d1-ultra, Decider v1.2, Drex Max, and Morph remain competitive with written rules. Small score gaps and timing differences need fresh cases and repeated measurements. The full cross-round records, including retrieval scores and exact releases, are in `results/2026-11-13/all-model-comparison.json`; `scripts/all_model_comparison.py` collects them without inference.
-
-## Development results and delivery
-
-Development scores remain separate from test scores. Each presentation column uses 200 development cases. All seven models returned valid responses for every one of their 1,696 requests, with no retries.
-
-| Model | Config /48 | Search /200 | Full /200 | Focused /200 | Rules /200 |
-|---|---:|---:|---:|---:|---:|
-| Gemini Decision 1 | 46 | 190 | 195 | 193 | 195 |
-| Decider v1.3 | 48 | 200 | 199 | 199 | 200 |
-| HeyGen Decision 1 | 48 | 193 | 195 | 183 | 190 |
-| HeyGen Decision 1 Turbo | 47 | 189 | 191 | 186 | 192 |
-| Drex Max Finance | 48 | 200 | 200 | 200 | 200 |
-| Morph Reflex | 45 | 187 | 190 | 181 | 199 |
-| Decider Flash v1.3 | 47 | 164 | 168 | 160 | 166 |
-
-## Versions, cost, and provenance
-
-The free Perplexity routes used the catalog IDs ending in `:free`; their returned release IDs matched the captured catalog. Other requests used pinned release IDs. Every valid returned version was checked. Costs below cover all workloads and both splits, with usage reported for all 11,872 attempts.
-
-| Model | Verified returned release | Reported usage total |
+| Model | Verified version | Total reported cost |
 |---|---|---:|
 | Gemini Decision 1 | `google/gemini-decision-1-20261111` | $0.193718600 |
 | Decider v1.3 | `perplexity/pplx-decider-v1.3-20261112` | $0.000000000 |
@@ -229,16 +108,4 @@ The free Perplexity routes used the catalog IDs ending in `:free`; their returne
 | Morph Reflex | `morph/reflex-20261103` | $0.054609506 |
 | Decider Flash v1.3 | `perplexity/pplx-decider-flash-v1.3-20261112` | $0.000000000 |
 
-The four Perplexity releases are `perplexity/pplx-decider-v1.2-20261016`, `perplexity/pplx-decider-flash-v1.2-20261016`, and the two v1.3 releases above. The November 2 report preserves its original retry and cost evidence.
-
-The model configuration is `models/comparison-2026-11-13.json`; sanitized measurements and provenance hashes remain in `results/2026-11-13/summary.json`. Paid-cost estimates and the cross-round table are separate derived files, so observed usage and original scores remain intact. Raw responses and credentials remain outside public source. Frozen fixtures are:
-
-| Fixture | SHA-256 |
-|---|---|
-| `data/shoalrun-known-v1.json` | `770f6abc9f2f51e9ade3c4bebd026f8d52113d2c6d431f4a734576121a593040` |
-| `data/shoalrun-expanded-v1.json` | `b19cd0fa599abf3fdb8678d296203757b5f8cc655c16a17e68fe76ecdab2e21e` |
-| `data/shoalrun-presentations-v1.json` | `b192a93b7a98045fd049c80f40e76d79a8148b83da403fca0482ce8156eafa86` |
-
-Fixture replay, exact model/case coverage, request hashes, expected-answer bindings, normalized responses, returned versions, and cost coverage were checked. The same pre-registered structural buckets and paired-case analysis were retained; no prompts or labels were tuned during the run.
-
-The next useful check is fresh, representative cases for Gemini and Decider v1.3, plus repeated timing measurements for Decider versus Flash. These results support task-specific exploration; they do not establish a general leaderboard or a production routing policy.
+The [evaluation evidence](https://github.com/shoalrun/decision-bench/tree/main/results/2026-11-13) contains complete scores by task, development scores, exact costs, model settings, and checks identifying the saved code and questions. It also records the assumptions behind paid-cost estimates and explains how to reproduce the tables without making model calls. Prompts and expected answers were unchanged during the evaluation.
